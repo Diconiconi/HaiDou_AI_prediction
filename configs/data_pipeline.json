@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updated_at": "2026-05-31",
+  "locale": "zh-CN",
+  "mode": "ARAM: Mayhem",
+  "storage": {
+    "raw_root": "data/raw",
+    "processed_root": "data/processed",
+    "sqlite_root": "data/db/sqlite",
+    "vector_root": "data/db/vector",
+    "exports_root": "data/exports",
+    "logs_root": "logs"
+  },
+  "raw_layout": {
+    "riot": "data/raw/riot",
+    "communitydragon": "data/raw/communitydragon",
+    "third_party_review": "data/raw/third_party_review",
+    "manual": "data/raw/manual"
+  },
+  "processed_layout": {
+    "static": "data/processed/static",
+    "stats": "data/processed/stats",
+    "ocr_samples": "data/processed/ocr_samples"
+  },
+  "database_targets": {
+    "main_sqlite": "data/db/sqlite/hextech_aram.db",
+    "vector_store": "data/db/vector/hextech_aram",
+    "source_manifest": "data/processed/source_manifest.jsonl"
+  },
+  "entities": [
+    "patches",
+    "champions",
+    "items",
+    "augments",
+    "augment_sets",
+    "synergies",
+    "matches",
+    "player_decisions",
+    "decision_stats",
+    "source_records"
+  ],
+  "ingestion_policy": {
+    "default_enabled_source_kinds": [
+      "official_static_data",
+      "community_static_data_mirror",
+      "first_party_observed_data"
+    ],
+    "disabled_by_default_source_kinds": [
+      "third_party_stats_site",
+      "third_party_stats_and_guide_site",
+      "third_party_community_wiki"
+    ],
+    "store_full_html": false,
+    "store_short_excerpts_only": true,
+    "max_excerpt_chars": 500,
+    "require_source_url": true,
+    "require_retrieved_at": true,
+    "require_patch_version": true
+  },
+  "recommendation_policy": {
+    "live_mode_default": "assistive_multi_option_explanation",
+    "do_not_auto_act": true,
+    "do_not_dictate_single_required_choice": true,
+    "do_not_display_unapproved_augment_winrates": true,
+    "do_not_display_unapproved_mode_item_winrates": true,
+    "allowed_live_outputs": [
+      "multiple_options_with_reasons",
+      "mechanism_synergy_explanation",
+      "risk_notes",
+      "source_links",
+      "confidence_without_exact_winrate_when_policy_sensitive"
+    ],
+    "restricted_live_outputs": [
+      "exact_unapproved_augment_winrate",
+      "exact_unapproved_mode_item_winrate",
+      "single_choice_command",
+      "automatic_click_or_reroll"
+    ]
+  },
+  "refresh_policy": {
+    "official_static_data": "manual_or_patch_change",
+    "community_static_data_mirror": "manual_or_patch_change",
+    "first_party_observed_data": "append_only",
+    "third_party_sources": "manual_review_only"
+  }
+}

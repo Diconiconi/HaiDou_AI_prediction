@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "updated_at": "2026-05-31",
+  "project": "hextech_aram_assistant",
+  "default_locale": "zh-CN",
+  "default_region": "CN",
+  "compliance_defaults": {
+    "respect_robots_txt": true,
+    "do_not_scrape_disallowed_paths": true,
+    "do_not_bypass_access_controls": true,
+    "do_not_collect_personal_data": true,
+    "preserve_source_url": true,
+    "preserve_retrieved_at": true,
+    "prefer_official_or_authorized_sources": true
+  },
+  "sources": [
+    {
+      "id": "riot_data_dragon",
+      "name": "Riot Data Dragon",
+      "kind": "official_static_data",
+      "base_url": "https://ddragon.leagueoflegends.com",
+      "enabled": true,
+      "priority": 10,
+      "requires_api_key": false,
+      "storage_root": "data/raw/riot",
+      "allowed_uses": [
+        "champion_metadata",
+        "item_metadata",
+        "summoner_spell_metadata",
+        "static_icons"
+      ],
+      "limitations": [
+        "Does not necessarily include ARAM Mayhem augment stats or champion-augment win rates."
+      ],
+      "notes": "Primary source for official LoL static metadata and assets when available."
+    },
+    {
+      "id": "riot_api",
+      "name": "Riot Games API",
+      "kind": "official_api",
+      "base_url": "https://developer.riotgames.com/apis",
+      "enabled": false,
+      "priority": 20,
+      "requires_api_key": true,
+      "api_key_env": "RIOT_API_KEY",
+      "storage_root": "data/raw/riot",
+      "allowed_uses": [
+        "match_history_research",
+        "patch_and_queue_research"
+      ],
+      "limitations": [
+        "Must follow Riot API Terms and Developer Policies.",
+        "Need to verify whether ARAM Mayhem augment choices and result fields are exposed in match data.",
+        "Development keys expire regularly and are unsuitable for public release.",
+        "Riot policy review is required before displaying augment or mode-item win rates.",
+        "Riot policy review is required before any live feature that dictates player decisions."
+      ],
+      "notes": "Keep disabled until an API key exists and the exact fields are confirmed."
+    },
+    {
+      "id": "community_dragon",
+      "name": "Community Dragon",
+      "kind": "community_static_data_mirror",
+      "base_url": "https://raw.communitydragon.org",
+      "enabled": true,
+      "priority": 30,
+      "requires_api_key": false,
+      "storage_root": "data/raw/communitydragon",
+      "allowed_uses": [
+        "game_client_static_data_research",
+        "augment_metadata_research",
+        "icon_metadata_research"
+      ],
+      "limitations": [
+        "Community maintained mirror, not an official Riot API.",
+        "Must preserve source URL and patch version."
+      ],
+      "notes": "Good candidate for game-client static data that Data Dragon does not expose."
+    },
+    {
+      "id": "local_gameplay_logs",
+      "name": "Local Gameplay Records",
+      "kind": "first_party_observed_data",
+      "base_url": null,
+      "enabled": true,
+      "priority": 40,
+      "requires_api_key": false,
+      "storage_root": "data/raw/manual",
+      "allowed_uses": [
+        "own_match_notes",
+        "ocr_debug_samples",
+        "manual_outcome_labels",
+        "recommendation_evaluation"
+      ],
+      "limitations": [
+        "Small sample size at the beginning.",
+        "Need anonymization if screenshots show player names or chat."
+      ],
+      "notes": "Best source for validating the real-time assistant without relying on third-party scraping."
+    },
+    {
+      "id": "aramgg",
+      "name": "aramgg.com",
+      "kind": "third_party_stats_site",
+      "base_url": "https://aramgg.com/zh-CN",
+      "enabled": false,
+      "priority": 80,
+      "requires_api_key": false,
+      "storage_root": "data/raw/third_party_review/aramgg",
+      "robots_txt": "https://aramgg.com/robots.txt",
+      "crawl_policy": "manual_review_only",
+      "robots_summary": "Pages and selected static assets are allowed. /api/ and /data/*.json are disallowed for generic crawlers.",
+      "allowed_uses": [
+        "manual_reference",
+        "short_attributed_quote",
+        "source_discovery"
+      ],
+      "disallowed_paths": [
+        "/api/",
+        "/data/*.json"
+      ],
+      "limitations": [
+        "Do not crawl API endpoints.",
+        "Do not crawl disallowed JSON data files.",
+        "Obtain permission before bulk collection or reuse of statistics."
+      ],
+      "notes": "Technically readable, but direct data scraping is disabled until permission or a public API/license is confirmed."
+    },
+    {
+      "id": "arammayhem",
+      "name": "ARAM Mayhem",
+      "kind": "third_party_stats_and_guide_site",
+      "base_url": "https://arammayhem.com/zh-cn/",
+      "enabled": false,
+      "priority": 90,
+      "requires_api_key": false,
+      "storage_root": "data/raw/third_party_review/arammayhem",
+      "robots_txt": "https://arammayhem.com/robots.txt",
+      "crawl_policy": "manual_review_only",
+      "robots_summary": "robots.txt allows generic crawling, but site footer states all rights reserved.",
+      "allowed_uses": [
+        "manual_reference",
+        "short_attributed_quote",
+        "source_discovery"
+      ],
+      "limitations": [
+        "All-rights-reserved notice means bulk reuse should wait for permission or licensing clarity.",
+        "Do not mirror pages or build a competing dataset from the site without authorization."
+      ],
+      "notes": "Use for research notes first. Do not enable automated bulk collection yet."
+    },
+    {
+      "id": "apexlol",
+      "name": "ARAM Hextech Wiki",
+      "kind": "third_party_community_wiki",
+      "base_url": "https://apexlol.info/zh",
+      "enabled": false,
+      "priority": 100,
+      "requires_api_key": false,
+      "storage_root": "data/raw/third_party_review/apexlol",
+      "robots_txt": "https://apexlol.info/robots.txt",
+      "crawl_policy": "manual_review_only",
+      "robots_summary": "robots allows search indexing and disallows AI training. Terms prohibit automated large-scale crawling, mirroring, and AI-system training use.",
+      "allowed_uses": [
+        "manual_reference",
+        "noncommercial_small_quote_with_attribution",
+        "source_discovery"
+      ],
+      "limitations": [
+        "Do not bulk crawl or mirror the wiki.",
+        "Do not use for model training.",
+        "Follow CC BY-NC-SA 4.0 attribution and share-alike requirements where user-submitted content applies.",
+        "Contact the maintainer for data authorization before automated collection."
+      ],
+      "notes": "Good human reference for mechanisms. Automated ingestion stays disabled."
+    }
+  ]
+}
